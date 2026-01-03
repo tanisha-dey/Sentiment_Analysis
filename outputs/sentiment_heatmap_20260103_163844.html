@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_1d54845f27428d80a07b57927f8275b9 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    top: 10px; left: 50px; width: 400px; height: 60px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:16px; padding: 10px">
+            <h4 style="margin:0;">Bangalore Urban Sentiment Heatmap</h4>
+            <p style="margin:0; font-size:12px;">Green = Positive, Red = Negative</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_1d54845f27428d80a07b57927f8275b9" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_1d54845f27428d80a07b57927f8275b9 = L.map(
+                "map_1d54845f27428d80a07b57927f8275b9",
+                {
+                    center: [12.9716, 77.5946],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 11,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_a68ca5385695fa1ee9518457a043d0ea = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca target=\"_blank\" href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca target=\"_blank\" href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+        
+    
+                tile_layer_a68ca5385695fa1ee9518457a043d0ea.addTo(map_1d54845f27428d80a07b57927f8275b9);
+    
+            var heat_map_8a0e24b9345614a62a9c16662e2bab47 = L.heatLayer(
+                [[12.9779079, 77.5723936, 0.3059346874554952], [13.0007, 77.5704, 0.03436446189880371], [13.1007, 77.5963, 0.04920258124669393]],
+                {"blur": 20, "gradient": {"0.0": "lightgreen", "0.5": "green", "1.0": "darkgreen"}, "maxZoom": 18, "minOpacity": 0.3, "radius": 15}
+            );
+        
+    
+                heat_map_8a0e24b9345614a62a9c16662e2bab47.addTo(map_1d54845f27428d80a07b57927f8275b9);
+    
+            var heat_map_293018db9baf9c3a740050553009ca95 = L.heatLayer(
+                [[12.9166, 77.6101, 0.7034144146101815], [12.925, 77.5483, 0.48915234208106995], [12.9716, 77.5946, 0.24333323712048052], [12.9259, 77.6765, 0.28594325731197995], [12.8458, 77.6603, 0.3496840298175812], [12.9082, 77.6476, 0.3892737532916822], [13.0358, 77.597, 0.3676430583000183], [12.9784, 77.6408, 0.16257773427402272], [12.9077, 77.5854, 0.4452964663505554], [12.925, 77.5838, 0.379066526889801], [13.0143, 77.6964, 0.2699364594050816], [12.9352, 77.6245, 0.41338308968327264], [12.975, 77.6061, 0.5792665630578995], [12.9591, 77.7011, 0.29687318205833435], [12.935, 77.6861, 0.33696966990828514], [12.8918, 77.7366, 0.35368359833955765], [12.918, 77.6227, 0.3948261469602585], [12.9698, 77.7499, 0.3567421705949874]],
+                {"blur": 20, "gradient": {"0.0": "lightyellow", "0.5": "orange", "1.0": "darkred"}, "maxZoom": 18, "minOpacity": 0.3, "radius": 15}
+            );
+        
+    
+                heat_map_293018db9baf9c3a740050553009ca95.addTo(map_1d54845f27428d80a07b57927f8275b9);
+    
+            var marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2 = L.markerClusterGroup(
+                {}
+            );
+        
+    
+            var marker_cd89b8e6cb7302e9865b8f8e43d1fb8a = L.marker(
+                [12.9166, 77.6101],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_1c86c87e08442f2d0f4d85da356818d8 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_cd89b8e6cb7302e9865b8f8e43d1fb8a.setIcon(icon_1c86c87e08442f2d0f4d85da356818d8);
+        
+    
+        var popup_588a1b5f69906f41eb61d20458c778c2 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_c171514371ab277ce226c822f3f9d717 = $(`<div id="html_c171514371ab277ce226c822f3f9d717" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 BTM Layout</h4>                 <p><b>Sentiment Score:</b> -0.70</p>                 <p><b>Posts:</b> 7</p>                 <p><b>Confidence:</b> 0.82</p>             </div>             </div>`)[0];
+                popup_588a1b5f69906f41eb61d20458c778c2.setContent(html_c171514371ab277ce226c822f3f9d717);
+            
+        
+
+        marker_cd89b8e6cb7302e9865b8f8e43d1fb8a.bindPopup(popup_588a1b5f69906f41eb61d20458c778c2)
+        ;
+
+        
+    
+    
+            var marker_eb6518a4a5a7b534d77c557548c28e9d = L.marker(
+                [12.925, 77.5483],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_27bcf9a87e8ce6b142c36ca71afc8ce2 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_eb6518a4a5a7b534d77c557548c28e9d.setIcon(icon_27bcf9a87e8ce6b142c36ca71afc8ce2);
+        
+    
+        var popup_ad87ae47d370932ba72d4a8d0f7e5537 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_e2ab87bc9a48125432a4cbd998543e61 = $(`<div id="html_e2ab87bc9a48125432a4cbd998543e61" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Banashankari</h4>                 <p><b>Sentiment Score:</b> -0.49</p>                 <p><b>Posts:</b> 6</p>                 <p><b>Confidence:</b> 0.66</p>             </div>             </div>`)[0];
+                popup_ad87ae47d370932ba72d4a8d0f7e5537.setContent(html_e2ab87bc9a48125432a4cbd998543e61);
+            
+        
+
+        marker_eb6518a4a5a7b534d77c557548c28e9d.bindPopup(popup_ad87ae47d370932ba72d4a8d0f7e5537)
+        ;
+
+        
+    
+    
+            var marker_42745d2c55be31ac52b292033d6ad59b = L.marker(
+                [12.9716, 77.5946],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_5d3e622874eb2e68370884b9a88f390c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_42745d2c55be31ac52b292033d6ad59b.setIcon(icon_5d3e622874eb2e68370884b9a88f390c);
+        
+    
+        var popup_4b7c38a3701a4487444a03cd345b99a5 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_ddff90149805ce931ad020d2a3007125 = $(`<div id="html_ddff90149805ce931ad020d2a3007125" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Bangalore (General)</h4>                 <p><b>Sentiment Score:</b> -0.24</p>                 <p><b>Posts:</b> 729</p>                 <p><b>Confidence:</b> 0.73</p>             </div>             </div>`)[0];
+                popup_4b7c38a3701a4487444a03cd345b99a5.setContent(html_ddff90149805ce931ad020d2a3007125);
+            
+        
+
+        marker_42745d2c55be31ac52b292033d6ad59b.bindPopup(popup_4b7c38a3701a4487444a03cd345b99a5)
+        ;
+
+        
+    
+    
+            var marker_4bfd06c7491a0b1c44c0549359f9e5e5 = L.marker(
+                [12.9259, 77.6765],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_f738312a7c8039d3b49d5b959eb2dc0f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_4bfd06c7491a0b1c44c0549359f9e5e5.setIcon(icon_f738312a7c8039d3b49d5b959eb2dc0f);
+        
+    
+        var popup_91abc4812abace38c76677d7572f0ebe = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_1a940cdf618761e1e35512efd52fc24f = $(`<div id="html_1a940cdf618761e1e35512efd52fc24f" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Bellandur</h4>                 <p><b>Sentiment Score:</b> -0.29</p>                 <p><b>Posts:</b> 24</p>                 <p><b>Confidence:</b> 0.74</p>             </div>             </div>`)[0];
+                popup_91abc4812abace38c76677d7572f0ebe.setContent(html_1a940cdf618761e1e35512efd52fc24f);
+            
+        
+
+        marker_4bfd06c7491a0b1c44c0549359f9e5e5.bindPopup(popup_91abc4812abace38c76677d7572f0ebe)
+        ;
+
+        
+    
+    
+            var marker_74130d09d4339680f7bee5e22e500e83 = L.marker(
+                [12.8458, 77.6603],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_c6123df4a8989511d24d83663f7e6581 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_74130d09d4339680f7bee5e22e500e83.setIcon(icon_c6123df4a8989511d24d83663f7e6581);
+        
+    
+        var popup_305384013b4facd797509a4902abf37c = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_c0110738bdbd5b94bae24c8aad5b7ac7 = $(`<div id="html_c0110738bdbd5b94bae24c8aad5b7ac7" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Electronic City</h4>                 <p><b>Sentiment Score:</b> -0.35</p>                 <p><b>Posts:</b> 10</p>                 <p><b>Confidence:</b> 0.72</p>             </div>             </div>`)[0];
+                popup_305384013b4facd797509a4902abf37c.setContent(html_c0110738bdbd5b94bae24c8aad5b7ac7);
+            
+        
+
+        marker_74130d09d4339680f7bee5e22e500e83.bindPopup(popup_305384013b4facd797509a4902abf37c)
+        ;
+
+        
+    
+    
+            var marker_e0a6ff3abcc96d7890e27ef2c36e12ed = L.marker(
+                [12.9082, 77.6476],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_797a9ff544948603aad375102821df63 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_e0a6ff3abcc96d7890e27ef2c36e12ed.setIcon(icon_797a9ff544948603aad375102821df63);
+        
+    
+        var popup_f601ee2adf9180fb52b91ec3808d17f8 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_83682c47eea14c31c6873e2002b4c673 = $(`<div id="html_83682c47eea14c31c6873e2002b4c673" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 HSR Layout</h4>                 <p><b>Sentiment Score:</b> -0.39</p>                 <p><b>Posts:</b> 19</p>                 <p><b>Confidence:</b> 0.77</p>             </div>             </div>`)[0];
+                popup_f601ee2adf9180fb52b91ec3808d17f8.setContent(html_83682c47eea14c31c6873e2002b4c673);
+            
+        
+
+        marker_e0a6ff3abcc96d7890e27ef2c36e12ed.bindPopup(popup_f601ee2adf9180fb52b91ec3808d17f8)
+        ;
+
+        
+    
+    
+            var marker_a8f0e45299a4a4626efe964d6089fb8b = L.marker(
+                [13.0358, 77.597],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_c33b771870d8b2b163ecea0172595d32 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_a8f0e45299a4a4626efe964d6089fb8b.setIcon(icon_c33b771870d8b2b163ecea0172595d32);
+        
+    
+        var popup_fcb9b479203e23438e75ccb2ccd5924e = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_78083b5f84b2e0793ec1929e5b12514c = $(`<div id="html_78083b5f84b2e0793ec1929e5b12514c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Hebbal</h4>                 <p><b>Sentiment Score:</b> -0.37</p>                 <p><b>Posts:</b> 13</p>                 <p><b>Confidence:</b> 0.70</p>             </div>             </div>`)[0];
+                popup_fcb9b479203e23438e75ccb2ccd5924e.setContent(html_78083b5f84b2e0793ec1929e5b12514c);
+            
+        
+
+        marker_a8f0e45299a4a4626efe964d6089fb8b.bindPopup(popup_fcb9b479203e23438e75ccb2ccd5924e)
+        ;
+
+        
+    
+    
+            var marker_cfc35683b3530224b4cfd45c724aafb8 = L.marker(
+                [12.9784, 77.6408],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_47de005cda58fc2742aef0c01127806c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "gray", "prefix": "glyphicon"}
+            );
+            marker_cfc35683b3530224b4cfd45c724aafb8.setIcon(icon_47de005cda58fc2742aef0c01127806c);
+        
+    
+        var popup_9c2fa1d47cbc1c38abbeab7343945b77 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_fd9f122880d6aff55de7ff81730e3a3a = $(`<div id="html_fd9f122880d6aff55de7ff81730e3a3a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😐 Indiranagar</h4>                 <p><b>Sentiment Score:</b> -0.16</p>                 <p><b>Posts:</b> 17</p>                 <p><b>Confidence:</b> 0.69</p>             </div>             </div>`)[0];
+                popup_9c2fa1d47cbc1c38abbeab7343945b77.setContent(html_fd9f122880d6aff55de7ff81730e3a3a);
+            
+        
+
+        marker_cfc35683b3530224b4cfd45c724aafb8.bindPopup(popup_9c2fa1d47cbc1c38abbeab7343945b77)
+        ;
+
+        
+    
+    
+            var marker_b66ef79f0c9b4a27c370e5f44f4f9ac0 = L.marker(
+                [12.9077, 77.5854],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_ea48eacffd10125bf99d9ad1b6156194 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_b66ef79f0c9b4a27c370e5f44f4f9ac0.setIcon(icon_ea48eacffd10125bf99d9ad1b6156194);
+        
+    
+        var popup_b9bd1860d4ae8659183dc3a4307932e9 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_a0874cca1fd9fe6cbc8b720f4f3c51ae = $(`<div id="html_a0874cca1fd9fe6cbc8b720f4f3c51ae" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 JP Nagar</h4>                 <p><b>Sentiment Score:</b> -0.45</p>                 <p><b>Posts:</b> 9</p>                 <p><b>Confidence:</b> 0.72</p>             </div>             </div>`)[0];
+                popup_b9bd1860d4ae8659183dc3a4307932e9.setContent(html_a0874cca1fd9fe6cbc8b720f4f3c51ae);
+            
+        
+
+        marker_b66ef79f0c9b4a27c370e5f44f4f9ac0.bindPopup(popup_b9bd1860d4ae8659183dc3a4307932e9)
+        ;
+
+        
+    
+    
+            var marker_777ca53e07e071bd87391c530104aa9d = L.marker(
+                [12.925, 77.5838],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_45d3b3ce53e131f522b8aaf84fb6f0d3 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_777ca53e07e071bd87391c530104aa9d.setIcon(icon_45d3b3ce53e131f522b8aaf84fb6f0d3);
+        
+    
+        var popup_24dfc160f01ca8519a88dce9a3058408 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_25372791baca829f1a5c422a429ab0f5 = $(`<div id="html_25372791baca829f1a5c422a429ab0f5" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Jayanagar</h4>                 <p><b>Sentiment Score:</b> -0.38</p>                 <p><b>Posts:</b> 11</p>                 <p><b>Confidence:</b> 0.72</p>             </div>             </div>`)[0];
+                popup_24dfc160f01ca8519a88dce9a3058408.setContent(html_25372791baca829f1a5c422a429ab0f5);
+            
+        
+
+        marker_777ca53e07e071bd87391c530104aa9d.bindPopup(popup_24dfc160f01ca8519a88dce9a3058408)
+        ;
+
+        
+    
+    
+            var marker_5aaafeae15b60e4ded8f44ee639c8806 = L.marker(
+                [13.0143, 77.6964],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_ca1c383d8f10eb8322909c0bead9d53b = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_5aaafeae15b60e4ded8f44ee639c8806.setIcon(icon_ca1c383d8f10eb8322909c0bead9d53b);
+        
+    
+        var popup_ded6ffdb2bbbedbf610be3281336b6b1 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_51c8bb79fe807aee6d2964fd4a2ba481 = $(`<div id="html_51c8bb79fe807aee6d2964fd4a2ba481" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 KR Puram</h4>                 <p><b>Sentiment Score:</b> -0.27</p>                 <p><b>Posts:</b> 7</p>                 <p><b>Confidence:</b> 0.65</p>             </div>             </div>`)[0];
+                popup_ded6ffdb2bbbedbf610be3281336b6b1.setContent(html_51c8bb79fe807aee6d2964fd4a2ba481);
+            
+        
+
+        marker_5aaafeae15b60e4ded8f44ee639c8806.bindPopup(popup_ded6ffdb2bbbedbf610be3281336b6b1)
+        ;
+
+        
+    
+    
+            var marker_8935784a6772f0a68abccdb53690b041 = L.marker(
+                [12.9352, 77.6245],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_573d49f0dd7e3bfbfd8b24168a648141 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_8935784a6772f0a68abccdb53690b041.setIcon(icon_573d49f0dd7e3bfbfd8b24168a648141);
+        
+    
+        var popup_c0cc41d283286a8df6b016427bdc079c = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_aec346523d340b47dcfd0b2cee5be79f = $(`<div id="html_aec346523d340b47dcfd0b2cee5be79f" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Koramangala</h4>                 <p><b>Sentiment Score:</b> -0.41</p>                 <p><b>Posts:</b> 22</p>                 <p><b>Confidence:</b> 0.70</p>             </div>             </div>`)[0];
+                popup_c0cc41d283286a8df6b016427bdc079c.setContent(html_aec346523d340b47dcfd0b2cee5be79f);
+            
+        
+
+        marker_8935784a6772f0a68abccdb53690b041.bindPopup(popup_c0cc41d283286a8df6b016427bdc079c)
+        ;
+
+        
+    
+    
+            var marker_07d4dd4341fc27003bf78ed2dc592a1a = L.marker(
+                [12.975, 77.6061],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_8f509da0251216a87ea4911b9ac0da73 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_07d4dd4341fc27003bf78ed2dc592a1a.setIcon(icon_8f509da0251216a87ea4911b9ac0da73);
+        
+    
+        var popup_b740b79e9ba46ea98864f38f4605eba6 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_034ea6f32961c8781bc6380350e7cfbc = $(`<div id="html_034ea6f32961c8781bc6380350e7cfbc" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 MG Road</h4>                 <p><b>Sentiment Score:</b> -0.58</p>                 <p><b>Posts:</b> 10</p>                 <p><b>Confidence:</b> 0.71</p>             </div>             </div>`)[0];
+                popup_b740b79e9ba46ea98864f38f4605eba6.setContent(html_034ea6f32961c8781bc6380350e7cfbc);
+            
+        
+
+        marker_07d4dd4341fc27003bf78ed2dc592a1a.bindPopup(popup_b740b79e9ba46ea98864f38f4605eba6)
+        ;
+
+        
+    
+    
+            var marker_35e7666c7db1f1e5c100f598f7601907 = L.marker(
+                [12.9779079, 77.5723936],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_9a5126fc4aec69a582ef7fe0da3d470c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "green", "prefix": "glyphicon"}
+            );
+            marker_35e7666c7db1f1e5c100f598f7601907.setIcon(icon_9a5126fc4aec69a582ef7fe0da3d470c);
+        
+    
+        var popup_6690eb2227b1a0c244bdd7c01cd1911b = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_dc9ababb0546eab62a044fcfec8abdc4 = $(`<div id="html_dc9ababb0546eab62a044fcfec8abdc4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😊 Majestic</h4>                 <p><b>Sentiment Score:</b> 0.31</p>                 <p><b>Posts:</b> 3</p>                 <p><b>Confidence:</b> 0.73</p>             </div>             </div>`)[0];
+                popup_6690eb2227b1a0c244bdd7c01cd1911b.setContent(html_dc9ababb0546eab62a044fcfec8abdc4);
+            
+        
+
+        marker_35e7666c7db1f1e5c100f598f7601907.bindPopup(popup_6690eb2227b1a0c244bdd7c01cd1911b)
+        ;
+
+        
+    
+    
+            var marker_d189f04970c4a9a2eef061fc1dbf5b4a = L.marker(
+                [13.0007, 77.5704],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_6d69f4ca5b5ece338c049ecfd567ded1 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "gray", "prefix": "glyphicon"}
+            );
+            marker_d189f04970c4a9a2eef061fc1dbf5b4a.setIcon(icon_6d69f4ca5b5ece338c049ecfd567ded1);
+        
+    
+        var popup_ba7ab31d3dc974268d2a9ec0a27f3d13 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_dc6c4e7a1fdfc49d407a74a29a581de4 = $(`<div id="html_dc6c4e7a1fdfc49d407a74a29a581de4" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😐 Malleshwaram</h4>                 <p><b>Sentiment Score:</b> 0.03</p>                 <p><b>Posts:</b> 5</p>                 <p><b>Confidence:</b> 0.91</p>             </div>             </div>`)[0];
+                popup_ba7ab31d3dc974268d2a9ec0a27f3d13.setContent(html_dc6c4e7a1fdfc49d407a74a29a581de4);
+            
+        
+
+        marker_d189f04970c4a9a2eef061fc1dbf5b4a.bindPopup(popup_ba7ab31d3dc974268d2a9ec0a27f3d13)
+        ;
+
+        
+    
+    
+            var marker_5ceab056777fa2698d5e8524ad2d84b9 = L.marker(
+                [12.9591, 77.7011],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_825fd4a34f4d9a5d7e8f23a9c4eeb7f4 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_5ceab056777fa2698d5e8524ad2d84b9.setIcon(icon_825fd4a34f4d9a5d7e8f23a9c4eeb7f4);
+        
+    
+        var popup_c44b55fb4e2e1146c110e8d7a0fe3f10 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_2577b206e11033af64364420b7cb8f9c = $(`<div id="html_2577b206e11033af64364420b7cb8f9c" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Marathahalli</h4>                 <p><b>Sentiment Score:</b> -0.30</p>                 <p><b>Posts:</b> 14</p>                 <p><b>Confidence:</b> 0.73</p>             </div>             </div>`)[0];
+                popup_c44b55fb4e2e1146c110e8d7a0fe3f10.setContent(html_2577b206e11033af64364420b7cb8f9c);
+            
+        
+
+        marker_5ceab056777fa2698d5e8524ad2d84b9.bindPopup(popup_c44b55fb4e2e1146c110e8d7a0fe3f10)
+        ;
+
+        
+    
+    
+            var marker_1ceb085f1c8755efcde7090a207496e1 = L.marker(
+                [12.935, 77.6861],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_5cd2df0093a3439567d637adb9d3d519 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_1ceb085f1c8755efcde7090a207496e1.setIcon(icon_5cd2df0093a3439567d637adb9d3d519);
+        
+    
+        var popup_1b06a92bf82123f1cee9228b0a886c40 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_6cdd1078831f4e60089bd01ec4bded7a = $(`<div id="html_6cdd1078831f4e60089bd01ec4bded7a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Outer Ring Road</h4>                 <p><b>Sentiment Score:</b> -0.34</p>                 <p><b>Posts:</b> 32</p>                 <p><b>Confidence:</b> 0.74</p>             </div>             </div>`)[0];
+                popup_1b06a92bf82123f1cee9228b0a886c40.setContent(html_6cdd1078831f4e60089bd01ec4bded7a);
+            
+        
+
+        marker_1ceb085f1c8755efcde7090a207496e1.bindPopup(popup_1b06a92bf82123f1cee9228b0a886c40)
+        ;
+
+        
+    
+    
+            var marker_868645fa9a67154713118f181c7ab0c7 = L.marker(
+                [12.8918, 77.7366],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_dc494237c0f0316de3aed378a3fb6d57 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_868645fa9a67154713118f181c7ab0c7.setIcon(icon_dc494237c0f0316de3aed378a3fb6d57);
+        
+    
+        var popup_1b9cea0c3f7940fda7c905019dc461c7 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_f618bc51800b5ec5134b043d22f772af = $(`<div id="html_f618bc51800b5ec5134b043d22f772af" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Sarjapur</h4>                 <p><b>Sentiment Score:</b> -0.35</p>                 <p><b>Posts:</b> 8</p>                 <p><b>Confidence:</b> 0.72</p>             </div>             </div>`)[0];
+                popup_1b9cea0c3f7940fda7c905019dc461c7.setContent(html_f618bc51800b5ec5134b043d22f772af);
+            
+        
+
+        marker_868645fa9a67154713118f181c7ab0c7.bindPopup(popup_1b9cea0c3f7940fda7c905019dc461c7)
+        ;
+
+        
+    
+    
+            var marker_4a69573d21891c99e6d9518a31d61da4 = L.marker(
+                [12.918, 77.6227],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_0da91f65c21ef9b3dff276ca09348640 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_4a69573d21891c99e6d9518a31d61da4.setIcon(icon_0da91f65c21ef9b3dff276ca09348640);
+        
+    
+        var popup_b682de2073b28f6ac2d161515c58543a = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_a568d748a0764be3d16f9a975e88e78a = $(`<div id="html_a568d748a0764be3d16f9a975e88e78a" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Silk Board</h4>                 <p><b>Sentiment Score:</b> -0.39</p>                 <p><b>Posts:</b> 10</p>                 <p><b>Confidence:</b> 0.73</p>             </div>             </div>`)[0];
+                popup_b682de2073b28f6ac2d161515c58543a.setContent(html_a568d748a0764be3d16f9a975e88e78a);
+            
+        
+
+        marker_4a69573d21891c99e6d9518a31d61da4.bindPopup(popup_b682de2073b28f6ac2d161515c58543a)
+        ;
+
+        
+    
+    
+            var marker_2a712caed9a18ec9efd047aba6fe0741 = L.marker(
+                [12.9698, 77.7499],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_ad654d9fd597e9da7f0bb463b4f65fe6 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "red", "prefix": "glyphicon"}
+            );
+            marker_2a712caed9a18ec9efd047aba6fe0741.setIcon(icon_ad654d9fd597e9da7f0bb463b4f65fe6);
+        
+    
+        var popup_954154ed8ec594f95a6875a3435bbede = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_b1d75e4136cefdd0b3205b07d1be45ff = $(`<div id="html_b1d75e4136cefdd0b3205b07d1be45ff" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😞 Whitefield</h4>                 <p><b>Sentiment Score:</b> -0.36</p>                 <p><b>Posts:</b> 42</p>                 <p><b>Confidence:</b> 0.75</p>             </div>             </div>`)[0];
+                popup_954154ed8ec594f95a6875a3435bbede.setContent(html_b1d75e4136cefdd0b3205b07d1be45ff);
+            
+        
+
+        marker_2a712caed9a18ec9efd047aba6fe0741.bindPopup(popup_954154ed8ec594f95a6875a3435bbede)
+        ;
+
+        
+    
+    
+            var marker_5861d8182d86c0e3191c2048bfeafd71 = L.marker(
+                [13.1007, 77.5963],
+                {}
+            ).addTo(marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2);
+        
+    
+            var icon_405b3280b8ab916589456221d52ef0f5 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "info-sign", "iconColor": "white", "markerColor": "gray", "prefix": "glyphicon"}
+            );
+            marker_5861d8182d86c0e3191c2048bfeafd71.setIcon(icon_405b3280b8ab916589456221d52ef0f5);
+        
+    
+        var popup_563e6a3509e5b25313954c3b5bb5fb25 = L.popup({"maxWidth": 250});
+
+        
+            
+                var html_cf36b90913af2705e44193dc6a9d0998 = $(`<div id="html_cf36b90913af2705e44193dc6a9d0998" style="width: 100.0%; height: 100.0%;">             <div style="font-family: Arial; width: 200px;">                 <h4>😐 Yelahanka</h4>                 <p><b>Sentiment Score:</b> 0.05</p>                 <p><b>Posts:</b> 9</p>                 <p><b>Confidence:</b> 0.72</p>             </div>             </div>`)[0];
+                popup_563e6a3509e5b25313954c3b5bb5fb25.setContent(html_cf36b90913af2705e44193dc6a9d0998);
+            
+        
+
+        marker_5861d8182d86c0e3191c2048bfeafd71.bindPopup(popup_563e6a3509e5b25313954c3b5bb5fb25)
+        ;
+
+        
+    
+    
+                marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2.addTo(map_1d54845f27428d80a07b57927f8275b9);
+    
+            var layer_control_aeeae93038bad0634c652c471e0e566a_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_a68ca5385695fa1ee9518457a043d0ea,
+                },
+                overlays :  {
+                    "Positive Sentiment" : heat_map_8a0e24b9345614a62a9c16662e2bab47,
+                    "Negative Sentiment" : heat_map_293018db9baf9c3a740050553009ca95,
+                    "Location Details" : marker_cluster_298a5b2cc72b3e956885e4a79fc28ce2,
+                },
+            };
+            let layer_control_aeeae93038bad0634c652c471e0e566a = L.control.layers(
+                layer_control_aeeae93038bad0634c652c471e0e566a_layers.base_layers,
+                layer_control_aeeae93038bad0634c652c471e0e566a_layers.overlays,
+                {"autoZIndex": true, "collapsed": true, "position": "topright"}
+            ).addTo(map_1d54845f27428d80a07b57927f8275b9);
+
+        
+</script>
+</html>

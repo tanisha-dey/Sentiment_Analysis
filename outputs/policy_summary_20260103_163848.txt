@@ -1,0 +1,42 @@
+BANGALORE POLICY SENTIMENT ANALYSIS SUMMARY
+============================================================
+
+Execution time: 2026-01-03 16:38:48
+
+DATA STATISTICS:
+Total records: 1007
+Unique locations: 21
+
+POLICY CATEGORY DISTRIBUTION:
+General: 468 (46.5%)
+Infrastructure: 397 (39.4%)
+Water: 113 (11.2%)
+Urban_Planning: 29 (2.9%)
+
+SENTIMENT DISTRIBUTION:
+Negative: 478 (47.5%)
+Neutral: 419 (41.6%)
+Positive: 110 (10.9%)
+
+Average confidence: 0.731
+
+ENGAGEMENT STATISTICS:
+Average engagement: 314.59
+Median engagement: 110.00
+Max engagement: 7090
+
+Controversial posts (>50% controversy): 40
+
+TOP LOCATIONS BY POST COUNT:
+Bangalore (General): 729 posts
+Whitefield: 42 posts
+Outer Ring Road: 32 posts
+Bellandur: 24 posts
+Koramangala: 22 posts
+HSR Layout: 19 posts
+Indiranagar: 17 posts
+Marathahalli: 14 posts
+Hebbal: 13 posts
+Jayanagar: 11 posts
+
+Posts with images: 111 (11.0%)
